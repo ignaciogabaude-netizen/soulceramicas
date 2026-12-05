@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Servicio de quema de cerámica en Santiago | Soul Cerámicas</title>
-<meta name="description" content="Quema de cerámica en Macul, Santiago: horno a gas para baja y alta temperatura, arriendo de horno completo o medio horno desde $15.000. Valores, temperaturas e indicaciones.">
+<meta name="description" content="Quema de cerámica en Macul, Santiago: horno a gas de baja y alta temperatura, horno completo o medio horno desde $15.000. Valores e indicaciones.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://soulceramicas.cl/quema-de-ceramica-santiago/">
 <link rel="icon" href="https://soulceramicas.cl/favicon.ico" sizes="48x48">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://soulceramicas.cl/quema-de-ceramica-santiago/">
 <meta property="og:title" content="Servicio de quema de cerámica en Santiago | Soul Cerámicas">
-<meta property="og:description" content="Quema de cerámica en Macul, Santiago: horno a gas para baja y alta temperatura, arriendo de horno completo o medio horno desde $15.000. Valores, temperaturas e indicaciones.">
+<meta property="og:description" content="Quema de cerámica en Macul, Santiago: horno a gas de baja y alta temperatura, horno completo o medio horno desde $15.000. Valores e indicaciones.">
 <meta property="og:image" content="https://soulceramicas.cl/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -683,6 +683,28 @@
   .loc-line { color: var(--ink-soft); font-size: .95rem; margin-top: 18px; }
   .loc-line a { color: var(--clay); }
 </style>
+<!-- Medición (GA4). Pega tu ID de Google Analytics entre las comillas, ej: 'G-ABC123XYZ'. Vacío = no mide nada. -->
+<script>
+(function(){
+  var GA_ID='';
+  if(!GA_ID) return;
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());gtag('config',GA_ID);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',ev=null;
+    if(/wa\.me|api\.whatsapp/.test(h)) ev='contacto_whatsapp';
+    else if(h.indexOf('mailto:')===0) ev='contacto_email';
+    else if(/instagram\.com|tiktok\.com/.test(h)) ev='clic_red_social';
+    else if(/maps\.app\.goo\.gl|google\.[a-z.]+\/maps/.test(h)) ev='clic_mapa';
+    if(!ev) return;
+    var t='';try{t=decodeURIComponent((h.split('text=')[1]||'')).slice(0,100);}catch(x){}
+    gtag('event',ev,{pagina:location.pathname,boton:(a.textContent||'').trim().slice(0,60),mensaje:t,transport_type:'beacon'});
+  },true);
+})();
+</script>
 </head>
 <body>
 
