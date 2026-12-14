@@ -669,46 +669,45 @@
   .btn-outline-light { background: transparent; border-color: rgba(220,194,145,.7); color: #DCC291; }
   .btn-outline-light:hover { background: rgba(220,194,145,.12); border-color: #DCC291; color: #fff; }
   .event-body .btn.btn-outline-light { background: transparent; border-color: rgba(220,194,145,.7); color: #DCC291; }
-  .fab-band { background: radial-gradient(120% 140% at 20% 30%, #4a1c3a 0%, #2c1022 55%, #1c0b16 100%); color: var(--cream); border-top: 1px solid rgba(220,194,145,.6); border-bottom: 1px solid rgba(220,194,145,.6); }
-  .fab-wrap { max-width: 1064px; margin: 0 auto; padding: 72px 0; display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 64px; align-items: center; }
-  .fab-poster { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 34px 60px -28px rgba(0,0,0,.85); outline: 1px solid rgba(220,194,145,.45); outline-offset: 8px; }
-  .fab-tag { display: inline-block; color: #DCC291; font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 14px; }
-  .fab-text h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; margin: 0 0 10px; color: #fff; }
-  .fab-text h2 em { color: #DCC291; font-style: italic; white-space: nowrap; }
-  .fab-sub { margin: 0 0 28px; color: rgba(252,249,240,.85); font-size: 1.1rem; }
-  .fab-dates { display: flex; align-items: stretch; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
-  .fab-date, .fab-hours { border: 1px solid rgba(220,194,145,.6); padding: 14px 22px; text-align: center; background: rgba(255,255,255,.04); display: flex; flex-direction: column; justify-content: center; }
-  .fab-date b { font-family: 'Fraunces', serif; font-weight: 400; font-size: 3rem; line-height: 1; color: #fff; }
-  .fab-date span, .fab-hours span { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #DCC291; margin-top: 6px; }
-  .fab-hours b { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.7rem; color: #fff; line-height: 1.1; }
-  .fab-where { margin: 0 0 28px; font-size: 1.05rem; color: rgba(252,249,240,.9); }
+  .fab-band { position: relative; overflow: hidden; background: radial-gradient(90% 80% at 28% 45%, #5a2342 0%, #35132b 45%, #170810 100%); color: var(--cream); border-top: 1px solid rgba(220,194,145,.6); border-bottom: 1px solid rgba(220,194,145,.6); }
+  .fab-spot { position: absolute; left: 4%; top: -10%; width: 52%; height: 120%; background: radial-gradient(ellipse 50% 60% at 50% 38%, rgba(255,226,190,.20) 0%, rgba(255,226,190,.07) 45%, transparent 72%); pointer-events: none; }
+  .fab-band::after { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(220,194,145,.22); pointer-events: none; }
+  .fab-wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 120px 28px; display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: 88px; align-items: center; box-sizing: border-box; }
+  .fab-art { margin: 0; text-align: center; }
+  .fab-frame { position: relative; padding: 14px; background: #f3ece1; box-shadow: 0 50px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(220,194,145,.55), 0 0 0 10px rgba(20,6,14,.55), 0 0 0 11px rgba(220,194,145,.35); transform: rotate(-1.2deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .fab-frame:hover { transform: rotate(0deg) scale(1.015); }
+  .fab-poster { width: 100%; height: auto; display: block; }
+  .fab-art figcaption { margin-top: 30px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(220,194,145,.8); }
+  .fab-tag { display: block; color: #DCC291; font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; margin-bottom: 18px; }
+  .fab-text h2 { margin: 0; line-height: .92; color: #fff; font-weight: 400; }
+  .fab-text h2 span { display: block; font-size: clamp(3.6rem, 9vw, 7.4rem); letter-spacing: -.01em; }
+  .fab-text h2 em { display: block; font-style: italic; color: #DCC291; font-size: clamp(3rem, 7.4vw, 6rem); }
+  .fab-sub { margin: 26px 0 34px; font-size: 1.1rem; line-height: 1.6; color: rgba(252,249,240,.85); }
+  .fab-days { display: flex; align-items: center; gap: 26px; padding: 22px 0; border-top: 1px solid rgba(220,194,145,.5); border-bottom: 1px solid rgba(220,194,145,.5); margin-bottom: 26px; }
+  .fab-days > div:not(.fab-month) { text-align: center; }
+  .fab-days b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(3.4rem, 7vw, 5.2rem); line-height: .9; color: #fff; }
+  .fab-days span { display: block; margin-top: 8px; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #DCC291; }
+  .fab-days i { width: 46px; height: 1px; background: #DCC291; }
+  .fab-month { margin-left: auto; text-align: right; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(252,249,240,.8); line-height: 1.7; }
+  .fab-info { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: 1fr 1.4fr; gap: 26px; }
+  .fab-info span { display: block; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #DCC291; margin-bottom: 6px; }
+  .fab-info strong { font-weight: 400; font-size: 1.1rem; line-height: 1.5; color: #fff; }
   .fab-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  @media (max-width: 820px) {
-    .fab-wrap { grid-template-columns: 1fr; padding: 44px 24px; gap: 34px; box-sizing: border-box; }
-    .fab-poster { max-width: 320px; margin: 0 auto; }
-    .fab-date b { font-size: 2.4rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fab-band .fab-frame, .fab-band .fab-text > * { animation: fabIn 1s cubic-bezier(.2,.7,.2,1) both; }
+    .fab-band .fab-text > *:nth-child(2) { animation-delay: .1s; } .fab-band .fab-text > *:nth-child(3) { animation-delay: .2s; } .fab-band .fab-text > *:nth-child(4) { animation-delay: .3s; } .fab-band .fab-text > *:nth-child(5) { animation-delay: .4s; }
+    .fab-spot { animation: fabSpot 7s ease-in-out infinite; }
+    @keyframes fabIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; } }
+    @keyframes fabSpot { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
   }
-  .proceso { background: var(--bg); }
-  .steps { list-style: none; margin: 56px auto 0; padding: 0; max-width: 1000px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .steps li { padding: 34px 32px 36px; text-align: center; }
-  .steps li + li { border-left: 1px solid var(--line); }
-  .steps b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 2.2rem; color: var(--gold); line-height: 1; margin-bottom: 14px; }
-  .steps h3 { font-size: 1.3rem; margin: 0 0 8px; }
-  .steps p { margin: 0; font-size: .95rem; }
-  .quote { max-width: 760px; margin: 56px auto 0; background: var(--cream); border: 1px solid var(--line); padding: 38px 40px 34px; }
-  .quote h3 { font-size: 1.5rem; margin: 0 0 22px; text-align: center; }
-  .q-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .quote label { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 18px; }
-  .quote input, .quote select, .quote textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 13px 14px; font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; }
-  .quote input, .quote select { height: 52px; }
-  .quote input:focus, .quote select:focus, .quote textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-  .quote button { display: flex; margin: 6px auto 0; cursor: pointer; }
-  .q-note { text-align: center; font-size: .82rem; margin: 16px 0 0; color: var(--ink-soft); }
-  @media (max-width: 720px) {
-    .steps { grid-template-columns: 1fr; }
-    .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
-    .quote { padding: 28px 22px; }
-    .q-row { grid-template-columns: 1fr; gap: 0; }
+  @media (max-width: 860px) {
+    .fab-wrap { grid-template-columns: 1fr; padding: 72px 28px; gap: 56px; }
+    .fab-art { max-width: 320px; margin: 0 auto; }
+    .fab-frame { transform: none; }
+    .fab-spot { left: -10%; width: 120%; height: 55%; top: 0; }
+    .fab-days { gap: 18px; flex-wrap: wrap; }
+    .fab-month { margin-left: 0; width: 100%; text-align: left; }
+    .fab-info { grid-template-columns: 1fr; gap: 20px; }
   }
   #snow-card { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1 !important; }
   .event-card::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(220,194,145,.16), transparent); transform: skewX(-18deg); animation: eventShine 7s ease-in-out infinite; pointer-events: none; z-index: 1; }
@@ -793,19 +792,27 @@
   </section>
 
   <!-- FAB. CHILENA -->
-  <section class="fab-band" id="fab-chilena" data-until="2026-12-21" aria-label="FAB. Chilena, feria de cerámica">
+  <section class="fab-band fab-gallery" id="fab-chilena" data-until="2026-12-21" aria-label="FAB. Chilena, feria de cerámica contemporánea en GAM">
+    <div class="fab-spot" aria-hidden="true"></div>
     <div class="fab-wrap">
-      <img class="fab-poster" src="img/fab-chilena.webp" width="900" height="1125" alt="Afiche de FAB. Chilena, feria de cerámica, 19 y 20 de diciembre en GAM, con una escultura de cerámica de Soul Cerámicas" loading="lazy">
+      <figure class="fab-art">
+        <div class="fab-frame"><img class="fab-poster" src="img/fab-chilena.webp" width="1100" height="1375" alt="Afiche de FAB. Chilena, feria de cerámica, 19 y 20 de diciembre en GAM, con una escultura de cerámica de Soul Cerámicas" loading="lazy"></div>
+        <figcaption>Obra de Soul Cerámicas</figcaption>
+      </figure>
       <div class="fab-text">
-        <span class="fab-tag">&#10022; Última feria del año &#10022;</span>
-        <h2>Nos vemos en <em>FAB. Chilena</em></h2>
-        <p class="fab-sub">Feria de cerámica contemporánea</p>
-        <div class="fab-dates">
-          <div class="fab-date"><b>19</b><span>Sábado · Dic</span></div>
-          <div class="fab-date"><b>20</b><span>Domingo · Dic</span></div>
-          <div class="fab-hours"><b>12:00 a 19:00</b><span>hrs</span></div>
+        <span class="fab-tag">Soul Cerámicas participa en</span>
+        <h2><span>FAB.</span><em>Chilena</em></h2>
+        <p class="fab-sub">Feria de cerámica contemporánea<br>Última edición del año · Centro Cultural GAM</p>
+        <div class="fab-days" aria-label="Sábado 19 y domingo 20 de diciembre">
+          <div><b>19</b><span>Sábado</span></div>
+          <i aria-hidden="true"></i>
+          <div><b>20</b><span>Domingo</span></div>
+          <div class="fab-month">Diciembre<br>2026</div>
         </div>
-        <p class="fab-where">Foyer edificio B, piso 1 · Centro Cultural GAM</p>
+        <ul class="fab-info">
+          <li><span>Horario</span><strong>12:00 a 19:00 hrs</strong></li>
+          <li><span>Lugar</span><strong>Foyer edificio B, piso 1<br>Centro Cultural GAM</strong></li>
+        </ul>
         <div class="fab-actions">
           <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Cultural+GAM+Santiago" target="_blank" rel="noopener">Cómo llegar</a>
           <a class="btn btn-light" href="https://www.instagram.com/soul_ceramicas/p/Dg75iK_xkxD/" target="_blank" rel="noopener">Ver en Instagram</a>
