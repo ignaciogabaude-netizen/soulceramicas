@@ -688,6 +688,28 @@
     .fab-poster { max-width: 320px; margin: 0 auto; }
     .fab-date b { font-size: 2.4rem; }
   }
+  .proceso { background: var(--bg); }
+  .steps { list-style: none; margin: 56px auto 0; padding: 0; max-width: 1000px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps li { padding: 34px 32px 36px; text-align: center; }
+  .steps li + li { border-left: 1px solid var(--line); }
+  .steps b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 2.2rem; color: var(--gold); line-height: 1; margin-bottom: 14px; }
+  .steps h3 { font-size: 1.3rem; margin: 0 0 8px; }
+  .steps p { margin: 0; font-size: .95rem; }
+  .quote { max-width: 760px; margin: 56px auto 0; background: var(--cream); border: 1px solid var(--line); padding: 38px 40px 34px; }
+  .quote h3 { font-size: 1.5rem; margin: 0 0 22px; text-align: center; }
+  .q-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .quote label { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 18px; }
+  .quote input, .quote select, .quote textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 13px 14px; font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; }
+  .quote input, .quote select { height: 52px; }
+  .quote input:focus, .quote select:focus, .quote textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .quote button { display: flex; margin: 6px auto 0; cursor: pointer; }
+  .q-note { text-align: center; font-size: .82rem; margin: 16px 0 0; color: var(--ink-soft); }
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .quote { padding: 28px 22px; }
+    .q-row { grid-template-columns: 1fr; gap: 0; }
+  }
   #snow-card { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1 !important; }
   .event-card::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(220,194,145,.16), transparent); transform: skewX(-18deg); animation: eventShine 7s ease-in-out infinite; pointer-events: none; z-index: 1; }
   @keyframes eventShine { 0%, 55% { left: -40%; } 100% { left: 140%; } }
@@ -1053,6 +1075,40 @@
   </section>
 
   <!-- PREGUNTAS FRECUENTES -->
+  <!-- CÓMO FUNCIONA + COTIZAR -->
+  <section class="section proceso reveal" id="cotizar">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Cómo funciona</span>
+        <h2>Reservar o cotizar es simple</h2>
+        <div class="dots"></div>
+        <p>Cuéntanos qué buscas y te respondemos por WhatsApp.</p>
+      </div>
+      <ol class="steps">
+        <li><b>01</b><h3>Escríbenos</h3><p>Dinos si buscas una pieza, una clase o taller, o el servicio de quema.</p></li>
+        <li><b>02</b><h3>Coordinamos</h3><p>Te confirmamos disponibilidad, valores y fechas según lo que necesites.</p></li>
+        <li><b>03</b><h3>Ven al taller</h3><p>Te esperamos en Macul para crear, dejar tus piezas a quemar o retirar tu encargo.</p></li>
+      </ol>
+      <form class="quote" id="quote-form" novalidate>
+        <h3>Cotiza en un minuto</h3>
+        <div class="q-row">
+          <label>Tu nombre<input type="text" name="nombre" autocomplete="given-name" placeholder="Ej: María"></label>
+          <label>¿Qué te interesa?
+            <select name="interes">
+              <option>Una pieza o encargo a medida</option>
+              <option>Clases o talleres</option>
+              <option>Servicio de quema</option>
+              <option>Otra consulta</option>
+            </select>
+          </label>
+        </div>
+        <label>Cuéntanos un poco más (opcional)<textarea name="detalle" rows="3" placeholder="Fechas, tamaño de las piezas, cantidad de personas…"></textarea></label>
+        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <p class="q-note">Se abrirá WhatsApp con tu mensaje listo para enviar. No guardamos tus datos en la web.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="section faq reveal" id="preguntas">
     <div class="wrap">
       <div class="section-head">
@@ -1220,6 +1276,15 @@
 
 <script>
 (function(){try{if(new Date()>=new Date('2026-12-21T00:00:00-03:00')){['fab-chilena','hero-event'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove()})}}catch(e){}})();
+</script>
+<script>
+(function(){var f=document.getElementById('quote-form');if(!f)return;
+ f.addEventListener('submit',function(e){e.preventDefault();
+  var n=f.nombre.value.trim(),i=f.interes.value,d=f.detalle.value.trim();
+  var t='Hola Soul Cerámicas, '+(n?'soy '+n+'. ':'')+'me interesa: '+i.toLowerCase()+'.'+(d?' '+d:'');
+  if(window.gtag)gtag('event','quote_submit',{interes:i});
+  window.open('https://wa.me/56971048932?text='+encodeURIComponent(t),'_blank','noopener');
+ });})();
 </script>
 </body>
 </html>
