@@ -746,20 +746,22 @@
 
   /* ===== Portada: escultura recortada sobre fondo con luz ===== */
   .hero-photo { background:
-      radial-gradient(ellipse 26% 100% at 68% -8%, rgba(255,233,200,.15) 0%, rgba(255,233,200,.05) 45%, rgba(0,0,0,0) 75%),
-      radial-gradient(ellipse 27% 52% at 68% 46%, rgba(214,170,110,.09) 0%, rgba(214,170,110,.03) 55%, rgba(0,0,0,0) 80%),
-      radial-gradient(ellipse 30% 13% at 68% 100%, rgba(255,226,180,.10) 0%, rgba(0,0,0,0) 75%),
-      radial-gradient(ellipse 75% 95% at 68% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.42) 100%),
+      radial-gradient(ellipse 70% 95% at 78% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.30) 100%),
       linear-gradient(180deg, #211610 0%, #1a110b 100%); }
-  .hero-photo img.hero-sculpt { position: absolute; left: 68%; transform: translateX(-50%); bottom: 0; width: auto; height: 93%; max-width: 58%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 28px 36px rgba(0,0,0,.55)); }
-  @media (min-width: 961px) and (max-width: 1220px) { .hero-photo img.hero-sculpt { left: 72%; height: 88%; } }
+  .hero-stage { position: absolute; right: 3.5%; bottom: 0; height: 93%; aspect-ratio: 2324 / 2400; max-width: 58%; }
+  .hero-stage::before { content: ''; position: absolute; inset: -12% -55% 0 -55%; pointer-events: none;
+    background:
+      radial-gradient(ellipse 34% 100% at 50% -4%, rgba(255,233,200,.13) 0%, rgba(255,233,200,.045) 48%, rgba(0,0,0,0) 78%),
+      radial-gradient(ellipse 30% 48% at 50% 50%, rgba(214,170,110,.07) 0%, rgba(214,170,110,.02) 60%, rgba(0,0,0,0) 85%),
+      radial-gradient(ellipse 34% 11% at 50% 100%, rgba(255,226,180,.08) 0%, rgba(0,0,0,0) 78%); }
+  .hero-photo img.hero-sculpt { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 28px 36px rgba(0,0,0,.5)); }
+  @media (min-width: 961px) and (max-width: 1220px) { .hero-stage { right: 2.5%; height: 88%; } }
   @media (max-width: 960px) {
     .hero-photo { background:
-      radial-gradient(ellipse 55% 100% at 50% -8%, rgba(255,233,200,.14) 0%, rgba(255,233,200,.05) 50%, rgba(0,0,0,0) 78%),
-      radial-gradient(ellipse 50% 55% at 50% 46%, rgba(214,170,110,.08) 0%, rgba(0,0,0,0) 80%),
-      radial-gradient(ellipse 95% 90% at 50% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 100%),
-      linear-gradient(180deg, #221710 0%, #261f17 100%); }
-    .hero-photo img.hero-sculpt { right: auto; left: 50%; transform: translateX(-50%); height: 100%; max-width: 100%; filter: none; }
+      linear-gradient(180deg, #1d140d 0%, #261f17 100%); }
+    .hero-stage { right: auto; left: 50%; transform: translateX(-50%); height: 100%; max-width: 100%; }
+    .hero-stage::before { inset: -10% -40% 0 -40%; }
+    .hero-photo img.hero-sculpt { filter: none; }
   }
 </style>
 <script>
@@ -818,7 +820,7 @@
   <section class="hero" id="inicio">
     <div class="hero-inner">
       <div class="hero-photo">
-        <img class="hero-sculpt" src="img/hero-escultura-2400.webp" srcset="img/hero-escultura-1200.webp 1162w, img/hero-escultura-2400.webp 2324w" sizes="(max-width: 960px) 90vw, 760px" width="2324" height="2400" fetchpriority="high" alt="Escultura de cerámica artesanal: rostro modelado a mano con aros dorados">
+        <div class="hero-stage"><img class="hero-sculpt" src="img/hero-escultura-2400.webp" srcset="img/hero-escultura-1200.webp 1162w, img/hero-escultura-2400.webp 2324w" sizes="(max-width: 960px) 90vw, 760px" width="2324" height="2400" fetchpriority="high" alt="Escultura de cerámica artesanal: rostro modelado a mano con aros dorados"></div>
       </div>
       <div class="hero-copy">
         <span class="label">Cerámica artesanal</span>
