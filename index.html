@@ -743,6 +743,19 @@
   @media (max-width: 720px) { .topbar .social a { padding: 0 2px; } }
   @media (max-width: 520px) { .nav-links { gap: 12px; } .nav-links a { letter-spacing: .06em; } }
   @media (max-width: 400px) { .nav-links { gap: 8px; } .nav-links a { font-size: .75rem; letter-spacing: .03em; } }
+
+  /* ===== Portada: escultura recortada sobre fondo con luz ===== */
+  .hero-photo { background:
+      radial-gradient(ellipse 34% 62% at 74% 38%, rgba(222,176,104,.42) 0%, rgba(170,104,58,.26) 38%, rgba(0,0,0,0) 72%),
+      radial-gradient(ellipse 55% 70% at 96% 105%, rgba(138,63,37,.55) 0%, rgba(0,0,0,0) 70%),
+      linear-gradient(115deg, #17100a 0%, #271a10 48%, #3c2616 100%); }
+  .hero-photo img.hero-sculpt { position: absolute; right: 3.5%; bottom: 0; width: auto; height: 93%; max-width: 58%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 28px 36px rgba(0,0,0,.55)); }
+  @media (max-width: 960px) {
+    .hero-photo { background:
+      radial-gradient(ellipse 60% 70% at 50% 40%, rgba(222,176,104,.4) 0%, rgba(170,104,58,.22) 45%, rgba(0,0,0,0) 78%),
+      linear-gradient(180deg, #2b1c11 0%, #261f17 100%); }
+    .hero-photo img.hero-sculpt { right: auto; left: 50%; transform: translateX(-50%); height: 100%; max-width: 100%; filter: none; }
+  }
 </style>
 <script>
 (function(){
@@ -800,7 +813,7 @@
   <section class="hero" id="inicio">
     <div class="hero-inner">
       <div class="hero-photo">
-        <img src="img/hero7.webp" alt="Escultura de cerámica artesanal: rostro modelado a mano con aros dorados">
+        <img class="hero-sculpt" src="img/hero-escultura-2400.webp" srcset="img/hero-escultura-1200.webp 1162w, img/hero-escultura-2400.webp 2324w" sizes="(max-width: 960px) 90vw, 760px" width="2324" height="2400" fetchpriority="high" alt="Escultura de cerámica artesanal: rostro modelado a mano con aros dorados">
       </div>
       <div class="hero-copy">
         <span class="label">Cerámica artesanal</span>
