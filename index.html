@@ -746,14 +746,19 @@
 
   /* ===== Portada: escultura recortada sobre fondo con luz ===== */
   .hero-photo { background:
-      radial-gradient(ellipse 34% 62% at 74% 38%, rgba(222,176,104,.42) 0%, rgba(170,104,58,.26) 38%, rgba(0,0,0,0) 72%),
-      radial-gradient(ellipse 55% 70% at 96% 105%, rgba(138,63,37,.55) 0%, rgba(0,0,0,0) 70%),
-      linear-gradient(115deg, #17100a 0%, #271a10 48%, #3c2616 100%); }
-  .hero-photo img.hero-sculpt { position: absolute; right: 3.5%; bottom: 0; width: auto; height: 93%; max-width: 58%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 28px 36px rgba(0,0,0,.55)); }
+      radial-gradient(ellipse 26% 100% at 73% -8%, rgba(255,233,200,.34) 0%, rgba(255,233,200,.12) 45%, rgba(0,0,0,0) 75%),
+      radial-gradient(ellipse 27% 52% at 73% 46%, rgba(214,170,110,.20) 0%, rgba(214,170,110,.07) 55%, rgba(0,0,0,0) 80%),
+      radial-gradient(ellipse 30% 13% at 73% 100%, rgba(255,226,180,.20) 0%, rgba(0,0,0,0) 75%),
+      radial-gradient(ellipse 75% 95% at 73% 46%, rgba(0,0,0,0) 38%, rgba(0,0,0,.5) 100%),
+      linear-gradient(180deg, #221710 0%, #1b120b 100%); }
+  .hero-photo img.hero-sculpt { position: absolute; left: 73%; transform: translateX(-50%); bottom: 0; width: auto; height: 93%; max-width: 58%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 28px 36px rgba(0,0,0,.55)); }
+  @media (min-width: 961px) and (max-width: 1220px) { .hero-photo img.hero-sculpt { left: 77%; height: 88%; } }
   @media (max-width: 960px) {
     .hero-photo { background:
-      radial-gradient(ellipse 60% 70% at 50% 40%, rgba(222,176,104,.4) 0%, rgba(170,104,58,.22) 45%, rgba(0,0,0,0) 78%),
-      linear-gradient(180deg, #2b1c11 0%, #261f17 100%); }
+      radial-gradient(ellipse 55% 100% at 50% -8%, rgba(255,233,200,.30) 0%, rgba(255,233,200,.10) 50%, rgba(0,0,0,0) 78%),
+      radial-gradient(ellipse 50% 55% at 50% 46%, rgba(214,170,110,.18) 0%, rgba(0,0,0,0) 80%),
+      radial-gradient(ellipse 95% 90% at 50% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 100%),
+      linear-gradient(180deg, #221710 0%, #261f17 100%); }
     .hero-photo img.hero-sculpt { right: auto; left: 50%; transform: translateX(-50%); height: 100%; max-width: 100%; filter: none; }
   }
 </style>
