@@ -510,16 +510,22 @@
 
 
   /* ---------- Colección tacitas miniatura ---------- */
-  .tacitas-band { background: var(--bg); padding: clamp(56px, 7vw, 104px) 0; }
-  .tacitas-band .tb-wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .tacitas-band .tb-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; box-shadow: 0 22px 50px -26px rgba(35,24,17,.45); }
-  .tacitas-band .tb-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.05rem; color: var(--clay); margin-bottom: 14px; }
-  .tacitas-band h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.1; margin: 0 0 18px; }
-  .tacitas-band p { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.65; margin: 0 0 26px; }
+  .tacitas-band { background: var(--bg); padding: clamp(48px, 6vw, 88px) 0; }
+  .tacitas-band .tb-card { position: relative; max-width: 1240px; margin: 0 auto; width: calc(100% - 56px); overflow: hidden; background: #1d140d; color: var(--cream);
+    box-shadow: 0 30px 60px -34px rgba(35,24,17,.6); }
+  .tacitas-band .tb-photo { display: block; width: 100%; height: clamp(400px, 40vw, 560px); object-fit: cover; object-position: 60% 50%; }
+  .tacitas-band .tb-card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(26,17,11,.88) 0%, rgba(26,17,11,.74) 40%, rgba(26,17,11,.15) 68%, rgba(26,17,11,0) 100%); }
+  .tacitas-band .tb-text { position: absolute; z-index: 2; left: clamp(28px, 5vw, 72px); top: 50%; transform: translateY(-50%); max-width: 500px; }
+  .tacitas-band .tb-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.05rem; color: #DCC291; margin-bottom: 14px; }
+  .tacitas-band h2 { color: var(--cream); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin: 0 0 16px; }
+  .tacitas-band p { color: rgba(251,249,245,.9); font-size: 1.02rem; line-height: 1.6; margin: 0 0 26px; }
   .tacitas-band .tb-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  @media (max-width: 860px) {
-    .tacitas-band .tb-wrap { grid-template-columns: 1fr; padding: 0 22px; }
-    .tacitas-band .tb-photo { order: -1; }
+  @media (max-width: 760px) {
+    .tacitas-band .tb-card { width: calc(100% - 32px); }
+    .tacitas-band .tb-card::after { display: none; }
+    .tacitas-band .tb-photo { height: 62vw; min-height: 230px; }
+    .tacitas-band .tb-text { position: static; transform: none; max-width: none; padding: 28px 22px 34px; }
   }
 
   /* ---------- Botón fijo de WhatsApp ---------- */
@@ -922,17 +928,17 @@
 
   <!-- TACITAS MINIATURA -->
   <section class="tacitas-band" id="tacitas" aria-label="Tacitas miniatura de cerámica">
-    <div class="tb-wrap">
+    <div class="tb-card">
+      <img class="tb-photo" src="img/tacitas-2400.webp" srcset="img/tacitas-1200.webp 1200w, img/tacitas-2400.webp 2400w" sizes="(max-width: 1280px) 100vw, 1240px" width="2400" height="1350" loading="lazy" alt="Muchas tacitas miniatura de cerámica con esmaltes de distintos colores: azul, turquesa, rosado, café y ocre">
       <div class="tb-text">
         <span class="tb-tag">Nueva colección</span>
         <h2>Tacitas Miniatura</h2>
         <p>Pequeñas piezas de cerámica hechas a mano, una a una. Cada tacita es única, con su propio diseño y esmalte. Ahora en versión mini para llevar en tus llaves, mochila o cartera.</p>
         <div class="tb-btns">
-          <a class="btn" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesan%20las%20tacitas%20miniatura" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-          <a class="btn btn-outline" href="#productos">Ver las piezas</a>
+          <a class="btn btn-gold" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesan%20las%20tacitas%20miniatura" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a class="btn btn-light" href="#productos">Ver las piezas</a>
         </div>
       </div>
-      <img class="tb-photo" src="img/tacitas-2400.webp" srcset="img/tacitas-1200.webp 1200w, img/tacitas-2400.webp 2400w" sizes="(max-width: 860px) 100vw, 760px" width="2400" height="1350" loading="lazy" alt="Muchas tacitas miniatura de cerámica con esmaltes de distintos colores: azul, turquesa, rosado, café y ocre">
     </div>
   </section>
 
