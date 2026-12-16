@@ -512,15 +512,16 @@
   /* ---------- Colección tacitas miniatura (portada a ancho completo) ---------- */
   .tacitas-band { position: relative; overflow: hidden; background: #1d140d; color: var(--cream);
     border-top: 1px solid rgba(220,194,145,.55); border-bottom: 1px solid rgba(220,194,145,.55); }
-  .tacitas-band .tb-photo { display: block; width: 100%; height: clamp(500px, 56vw, 760px); object-fit: cover; object-position: 62% 50%; }
+  .tacitas-band .tb-photo { display: block; width: 100%; height: clamp(500px, 54vw, 760px); object-fit: cover; object-position: 50% 50%; background: #1d140d; }
   .tacitas-band::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(26,17,11,.88) 0%, rgba(26,17,11,.74) 34%, rgba(26,17,11,.15) 64%, rgba(26,17,11,0) 100%); }
-  .tacitas-band .tb-text { position: absolute; z-index: 2; left: max(6vw, calc((100vw - 1180px) / 2)); top: 50%; transform: translateY(-50%); max-width: 520px; }
+    background: linear-gradient(90deg, rgba(26,17,11,.86) 0%, rgba(26,17,11,.7) 30%, rgba(26,17,11,.1) 48%, rgba(26,17,11,0) 100%); }
+  .tacitas-band .tb-text { position: absolute; z-index: 2; left: 5vw; top: 50%; transform: translateY(-50%); max-width: 540px; }
+  .tacitas-band p { max-width: 430px; }
   .tacitas-band .tb-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.1rem; color: #DCC291; margin-bottom: 16px; }
   .tacitas-band h2 { color: var(--cream); font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.05; margin: 0 0 20px; }
   .tacitas-band p { color: rgba(251,249,245,.92); font-size: 1.06rem; line-height: 1.65; margin: 0 0 28px; }
   .tacitas-band .tb-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .tacitas-band::after { display: none; }
     .tacitas-band .tb-photo { height: 66vw; min-height: 240px; }
     .tacitas-band .tb-text { position: static; transform: none; max-width: none; padding: 28px 22px 36px; }
@@ -927,7 +928,10 @@
   <!-- TACITAS MINIATURA -->
   <section class="tacitas-band" id="tacitas" aria-label="Tacitas miniatura de cerámica">
     <div class="tb-card">
-      <img class="tb-photo" src="img/tacitas-2400.webp" srcset="img/tacitas-1200.webp 1200w, img/tacitas-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="Muchas tacitas miniatura de cerámica con esmaltes de distintos colores: azul, turquesa, rosado, café y ocre">
+      <video class="tb-photo" id="tacitas-video" muted loop playsinline preload="none" poster="img/tacitas-poster.webp" aria-label="Una tacita miniatura colgante gira lentamente sobre muchas otras tacitas de cerámica">
+        <source data-src="img/tacitas-m.mp4" data-media="(max-width: 900px)" type="video/mp4">
+        <source data-src="img/tacitas.mp4" type="video/mp4">
+      </video>
       <div class="tb-text">
         <span class="tb-tag">Nueva colección</span>
         <h2>Tacitas Miniatura</h2>
@@ -1404,6 +1408,22 @@
   if(window.gtag)gtag('event','quote_submit',{interes:i});
   window.open('https://wa.me/56971048932?text='+encodeURIComponent(t),'_blank','noopener');
  });})();
+</script>
+
+<script>
+(function(){
+  var v=document.getElementById('tacitas-video'); if(!v) return;
+  var loaded=false, reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(){ if(loaded) return; loaded=true;
+    var mobile=window.matchMedia('(max-width: 900px)').matches;
+    var src=v.querySelector('source[data-src]:not([data-media])'), m=v.querySelector('source[data-media]');
+    var use=(mobile&&m)?m:src; v.innerHTML=''; var s=document.createElement('source'); s.src=use.getAttribute('data-src'); s.type='video/mp4'; v.appendChild(s); v.load(); }
+  if(reduce||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ load(); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else { v.pause(); }
+  }); },{threshold:0.35});
+  io.observe(v);
+})();
 </script>
 </body>
 </html>
