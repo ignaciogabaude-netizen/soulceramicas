@@ -673,6 +673,10 @@
   .fab-band { position: relative; overflow: hidden; color: var(--cream); border-top: 1px solid rgba(220,194,145,.5); border-bottom: 1px solid rgba(220,194,145,.5);
     background: linear-gradient(to bottom, #12060c 0, #1a0911 152px, #2a0f1a 304px, #3a1524 456px, #4b1c2e 608px, #502332 760px, #502332 100%); }
   .fab-wrap { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 608px 1fr; gap: 24px; align-items: center; padding: 0 28px 0 0; box-sizing: border-box; }
+  .fab-wrap { position: relative; }
+  .fab-wrap::before { content: ''; position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; pointer-events: none;
+    background: radial-gradient(ellipse 500px 52% at calc(100vw + 304px) 66%, rgba(150,55,95,.30) 0%, rgba(150,55,95,.26) 30%, rgba(150,55,95,.12) 45%, rgba(150,55,95,.05) 55%, rgba(150,55,95,0) 100%); }
+  .fab-poster, .fab-text { position: relative; z-index: 1; }
   .fab-poster { width: 608px; height: 760px; display: block; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 95%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 95%, transparent 100%); }
   .fab-tag { display: block; color: #DCC291; font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 34px; }
   .fab-kicker { margin: 0 0 6px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.6rem; color: #DCC291; }
@@ -691,6 +695,7 @@
   }
   @media (max-width: 960px) {
     .fab-wrap { grid-template-columns: 1fr; padding: 0 0 56px; gap: 0; }
+    .fab-wrap::before { left: 0; right: 0; bottom: auto; height: min(125vw, 650px); background: radial-gradient(ellipse 60% 52% at 50% 64%, rgba(150,55,95,.30) 0%, rgba(150,55,95,.26) 30%, rgba(150,55,95,.12) 45%, rgba(150,55,95,.05) 55%, rgba(150,55,95,0) 100%); }
     .fab-poster { width: 100%; max-width: 520px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 95%, transparent 100%), linear-gradient(to bottom, #000 94%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 95%, transparent 100%), linear-gradient(to bottom, #000 94%, transparent 100%); mask-composite: intersect; }
     .fab-band { background: linear-gradient(to bottom, #12060c 0, #502332 min(125vw, 650px), #3a1524 100%); }
     .fab-text { padding: 0 28px; margin-top: 8px; position: relative; }
