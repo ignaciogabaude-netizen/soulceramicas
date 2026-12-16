@@ -512,17 +512,21 @@
   /* ---------- Banner tacitas miniatura ---------- */
   .tacitas-band { position: relative; overflow: hidden; background: #1d140d; color: var(--cream); }
   .tacitas-band .tb-photo { display: block; width: 100%; height: clamp(420px, 46vw, 640px); object-fit: cover; object-position: 60% 50%; }
+  .tacitas-band::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 130px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, #E8E0D5 0%, rgba(232,224,213,.75) 35%, rgba(232,224,213,0) 100%); }
   .tacitas-band::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(26,17,11,.88) 0%, rgba(26,17,11,.68) 32%, rgba(26,17,11,.12) 62%, rgba(26,17,11,0) 100%); }
+    background: linear-gradient(to top, #F5F1EA 0, rgba(245,241,234,.75) 40px, rgba(245,241,234,0) 130px),
+                linear-gradient(90deg, rgba(26,17,11,.88) 0%, rgba(26,17,11,.68) 32%, rgba(26,17,11,.12) 62%, rgba(26,17,11,0) 100%); }
   .tacitas-band .tb-text { position: absolute; z-index: 2; left: max(6vw, calc((100vw - 1180px) / 2)); top: 50%; transform: translateY(-50%); max-width: 560px; }
   .tacitas-band .tb-tag { display: block; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.05rem; color: #DCC291; margin-bottom: 14px; }
   .tacitas-band h2 { color: var(--cream); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin: 0 0 16px; }
   .tacitas-band p { color: rgba(251,249,245,.88); font-size: 1.02rem; line-height: 1.6; margin: 0 0 26px; }
   .tacitas-band .tb-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 760px) {
-    .tacitas-band::after { display: none; }
-    .tacitas-band .tb-photo { height: 62vw; min-height: 240px; }
-    .tacitas-band .tb-text { position: static; transform: none; max-width: none; padding: 30px 6vw 38px; }
+    .tacitas-band::before { height: 70px; }
+    .tacitas-band::after { inset: auto 0 0 0; height: 110px; background: linear-gradient(to bottom, rgba(245,241,234,0) 0%, rgba(245,241,234,.8) 60%, #F5F1EA 100%); }
+    .tacitas-band .tb-photo { height: 62vw; min-height: 240px; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+    .tacitas-band .tb-text { position: static; transform: none; max-width: none; padding: 30px 6vw 96px; }
   }
 
   /* ---------- Botón fijo de WhatsApp ---------- */
