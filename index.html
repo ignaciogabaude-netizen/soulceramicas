@@ -529,7 +529,7 @@
 
 
   /* ---------- Visor de fotos ---------- */
-  .gam-grid img, .gallery .gal-img img { cursor: zoom-in; }
+  .gam-poster, .gam-grid img, .gallery .gal-img img { cursor: zoom-in; }
   .lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; color: #fff; }
   .lb::backdrop { background: rgba(12,7,5,.92); }
   .lb[open] { display: flex; align-items: center; justify-content: center; }
@@ -811,6 +811,11 @@
   .gam-head h2 em { font-style: italic; color: #DCC291; }
   .gam-head p { margin: 0; color: rgba(252,249,240,.92); }
   .gam-copy p + p { margin-top: 14px; }
+  .gam-top { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; margin-bottom: 44px; }
+  .gam-poster { display: block; width: 100%; height: auto; box-shadow: 0 26px 60px -28px rgba(0,0,0,.7); }
+  .gam-top .gam-head { display: block; margin: 0; }
+  .gam-top .gam-copy { margin-top: 26px; }
+  @media (max-width: 820px) { .gam-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; } .gam-poster { max-width: 420px; margin: 0 auto; } }
   .gam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 40px; }
   .gam-grid img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 100% 100%; }
   .gam-grid .g-feria-gam { grid-column: span 2; grid-row: span 2; }
@@ -898,17 +903,21 @@
   <!-- FERIA GAM -->
   <section class="gam-band" id="feria-gam" aria-label="Soul Cerámicas en FAB. Chilena, feria de cerámica en GAM">
     <div class="wrap">
-      <div class="gam-head">
-        <div>
-          <span class="fab-tag">FAB. Chilena · Feria de cerámica contemporánea</span>
-          <h2>Estuvimos en <em>GAM</em></h2>
-        </div>
-        <div class="gam-copy">
-          <p>Los días 19 y 20 de diciembre fuimos parte de FAB. Chilena, en Galería Biophilia, en el Centro Cultural GAM.</p>
-          <p>Nuestra propuesta nace de explorar la cerámica desde la experimentación, dando lugar a formas orgánicas, texturas y relieves que invitan a mirar la materia desde otra perspectiva.</p>
-          <p>Una instancia para compartir nuestro trabajo, encontrarnos con otras miradas y seguir descubriendo nuevas posibilidades expresivas de la cerámica.</p>
+      <div class="gam-top">
+        <img class="gam-poster" src="img/gam/afiche-fab.webp" data-full="img/gam/full-afiche-fab.webp" width="900" height="1125" alt="Afiche original de FAB. Chilena, feria de cerámica, 19 y 20 de diciembre, en Galería Biophilia, Centro Cultural GAM" loading="lazy">
+        <div class="gam-head">
+          <div>
+            <span class="fab-tag">FAB. Chilena · Feria de cerámica contemporánea</span>
+            <h2>Estuvimos en <em>GAM</em></h2>
+          </div>
+          <div class="gam-copy">
+            <p>Los días 19 y 20 de diciembre fuimos parte de FAB. Chilena, en Galería Biophilia, en el Centro Cultural GAM.</p>
+            <p>Nuestra propuesta nace de explorar la cerámica desde la experimentación, dando lugar a formas orgánicas, texturas y relieves que invitan a mirar la materia desde otra perspectiva.</p>
+            <p>Una instancia para compartir nuestro trabajo, encontrarnos con otras miradas y seguir descubriendo nuevas posibilidades expresivas de la cerámica.</p>
+          </div>
         </div>
       </div>
+
       <div class="gam-grid">
         <img class="g-feria-gam" src="img/gam/feria-gam.webp" data-full="img/gam/full-feria-gam.webp" width="1400" height="1050" alt="Público recorriendo la feria de cerámica FAB. Chilena en GAM" loading="lazy">
         <img class="g-escultura" src="img/gam/escultura.webp" data-full="img/gam/full-escultura.webp" width="800" height="1234" alt="Escultura de rostro de Soul Cerámicas en exhibición en GAM" loading="lazy">
@@ -1545,7 +1554,7 @@
 
 <script>
 (function(){
-  var groups=[['.gam-grid img'],['#productos .gal-img img']];
+  var groups=[['.gam-poster, .gam-grid img'],['#productos .gal-img img']];
   var dlg=document.createElement('dialog'); dlg.className='lb'; dlg.setAttribute('aria-label','Foto ampliada');
   dlg.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button class="lb-close" type="button" aria-label="Cerrar">×</button><button class="lb-prev" type="button" aria-label="Foto anterior">‹</button><button class="lb-next" type="button" aria-label="Foto siguiente">›</button>';
   document.body.appendChild(dlg);
