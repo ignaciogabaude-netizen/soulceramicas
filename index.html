@@ -299,6 +299,30 @@
   }
   .catalog-card .buy-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 
+  /* Colecciones 2027 (catálogo) */
+  .colecciones { margin-top: 56px; }
+  .col-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+  .col-head h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 8px 0 10px; }
+  .col-head p { color: var(--ink-soft); line-height: 1.7; }
+  .col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
+  .col-card { margin: 0; display: flex; flex-direction: column; }
+  .col-img { aspect-ratio: 1600 / 837; overflow: hidden; background: #F7F4EF; }
+  .col-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .col-card:hover .col-img img { transform: scale(1.03); }
+  .col-body { padding-top: 18px; display: flex; flex-direction: column; flex: 1; }
+  .col-kind { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .col-body h4 { font-size: 1.45rem; margin: 4px 0 8px; }
+  .col-body > p { color: var(--ink-soft); line-height: 1.65; font-size: .96rem; }
+  .col-body dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 14px 0 0; font-size: .9rem; }
+  .col-body dt { color: var(--clay); font-weight: 500; }
+  .col-body dd { margin: 0; color: var(--ink-soft); }
+  .col-var { margin-top: 12px; font-size: .86rem; color: var(--ink-soft); line-height: 1.55; }
+  .col-var b { font-weight: 500; color: var(--ink); }
+  .col-cta { align-self: flex-start; margin-top: auto; padding-top: 16px; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--clay); border-bottom: 1px solid currentColor; padding-bottom: 2px; text-decoration: none; }
+  .col-body .col-cta { margin-top: 16px; }
+  .col-sub { text-align: center; font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 72px 0 -24px; }
+  .col-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 16px); justify-self: center; }
+  @media (max-width: 760px) { .col-grid { grid-template-columns: 1fr; gap: 36px; } .col-card:last-child:nth-child(odd) { width: auto; } }
   .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; margin-top: 56px; }
   .gal-item { margin: 0; grid-column: span 2; }
   .gallery .gal-item:last-child:nth-child(3n+1) { grid-column: 3 / span 2; }
@@ -529,7 +553,7 @@
 
 
   /* ---------- Visor de fotos ---------- */
-  .gam-poster, .gam-grid img, .gallery .gal-img img { cursor: zoom-in; }
+  .gam-poster, .gam-grid img, .gallery .gal-img img, .col-img img { cursor: zoom-in; }
   .lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; color: #fff; }
   .lb::backdrop { background: rgba(12,7,5,.92); }
   .lb[open] { display: flex; align-items: center; justify-content: center; }
@@ -1015,6 +1039,178 @@
         <div class="dots"></div>
         <p>Cada pieza es modelada, esmaltada y cocida a mano, y existe una sola vez. Consulta por disponibilidad o encarga una a tu medida.</p>
           <p class="more"><a href="https://soulceramicas.cl/piezas-de-ceramica-gres/">Ver todas las piezas de cerámica de gres</a></p>
+      </div>
+
+<div class="colecciones" id="colecciones">
+        <div class="col-head"><span class="label">Colecciones 2027</span><h3>Quince colecciones, piezas únicas</h3><p>Cada colección nace de una idea y se modela a mano, pieza por pieza. Los esmaltes y relieves cambian de una a otra, por eso cada una es irrepetible.</p></div>
+        <div class="col-grid">
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/amanitas.webp" alt="Hongo decorativo de cerámica con esmalte brillante" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Hongo decorativo</span>
+              <h4>Amanitas</h4>
+              <p>Tres pequeñas piezas nacidas de la imaginación, donde cada detalle guarda algo especial. Pequeños habitantes imaginarios que toman forma entre la tierra, la humedad y la magia de la naturaleza. Cada honguito tiene su propio carácter, con esmaltes, matices y formas que los vuelven pequeñas esculturas irrepetibles, modeladas a mano una a una.</p>
+              
+              <p class="col-var"><b>Variantes:</b> Turquesa de laguna · Frambuesa · Granate moteado</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Amanitas" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/helecho.webp" alt="Tazas de cerámica con helechos tallados en relieve" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · relieve tallado</span>
+              <h4>Taza Helecho</h4>
+              <p>Un helecho que se abre sobre la panza de la taza, tallado a mano hoja por hoja. El esmalte se acumula en las hendiduras y dibuja sombras doradas, lilas y verdes.</p>
+              <dl><dt>Forma</dt><dd>Cuerpo abombado, asa amplia para tomar con toda la mano.</dd><dt>Superficie</dt><dd>Helechos en bajorrelieve; esmalte tierra y lila, o frondas rosadas.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Helecho dorado · Brote rojizo · Helecho de musgo · Rosa</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20Helecho" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/bosque.webp" alt="Tazas de cerámica con corteza tallada y hongos en relieve" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · escultura en relieve</span>
+              <h4>Taza Bosque</h4>
+              <p>La corteza de un árbol viejo, rayada a mano, y al pie un racimo de hongos que trepa por el costado. Hay que girarla para descubrir los sombreros, las laminillas y el musgo de la base.</p>
+              <dl><dt>Forma</dt><dd>Cilindro con asa trenzada como rama.</dd><dt>Superficie</dt><dd>Corteza tallada en esmalte café brillante, hongos en tono hueso.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Corteza I · Corteza II · Corteza III</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20Bosque" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/lunas.webp" alt="Tazas de cerámica con rostros de luna y sol en relieve" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · rostro modelado</span>
+              <h4>Taza Lunas</h4>
+              <p>Tres caras que duermen, sueñan o sonríen. Cada rostro está modelado dentro de un medallón, rodeado de rayos de sol rayados en la arcilla. Tomar en ellas es conversar un poco con alguien en silencio.</p>
+              <dl><dt>Forma</dt><dd>Taza recta con medallón al frente.</dd><dt>Superficie</dt><dd>Rostro en relieve sobre arcilla oscura; uno con veladura celeste.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Celeste · Sol que sueña · Arena</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20Lunas" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/coral.webp" alt="Floreros de cerámica con láminas modeladas como hongos de repisa" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Florero · hongos de repisa</span>
+              <h4>Florero Coral</h4>
+              <p>Como los hongos que crecen en escalera sobre un tronco caído, estos pétalos de barro suben por el florero uno sobre otro. Cada uno se cerró distinto en el horno: humo, ceniza, craquelado y un rosa de brasa apagada.</p>
+              <dl><dt>Forma</dt><dd>Florero de cuello corto, cuerpo redondo.</dd><dt>Superficie</dt><dd>Láminas modeladas a mano; craquelado, ahumado y moteado.</dd><dt>Para</dt><dd>Una rama seca, flores pequeñas, o solo.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Hueso moteado · Craquelado gris · Ceniza · Brasa rosada</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Florero%20Coral" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/arrecife.webp" alt="Vasija de cerámica con aletas modeladas y esmalte volcánico" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Vasija · aletas modeladas</span>
+              <h4>Vasija Arrecife</h4>
+              <p>Aletas de barro que suben onduladas, como un coral mecido por la corriente. Entre ellas, el esmalte hirvió en el horno y dejó una piel de burbujas y cráteres.</p>
+              <dl><dt>Forma</dt><dd>Vasija redonda de boca abierta, con aletas verticales.</dd><dt>Superficie</dt><dd>Esmalte volcánico en blanco y gris, con toques tostados.</dd><dt>Para</dt><dd>Flores secas, ramas, o sola como escultura.</dd></dl>
+              
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Vasija%20Arrecife" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/marea.webp" alt="Tazas de cerámica con asa ondulada y esmalte crema sobre arcilla roja" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · asa ondulada</span>
+              <h4>Taza Marea</h4>
+              <p>Mitad terracota desnuda, mitad espuma blanca que chorrea como una ola al retirarse. El asa se curva igual que el agua y cada taza quedó con su propia línea de marea.</p>
+              <dl><dt>Forma</dt><dd>Taza baja de base ancha, asa en curva.</dd><dt>Superficie</dt><dd>Esmalte crema moteado que gotea sobre arcilla roja.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Marea I · Marea II · Marea III · Marea IV · Marea V</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20Marea" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/duende.webp" alt="Tazas de cerámica con vetas talladas y un hongo en el asa" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · asa con sombrerito</span>
+              <h4>Taza Duende</h4>
+              <p>Vetas de madera talladas alrededor, y en lo alto del asa un hongo pequeño, del tamaño justo para apoyar el pulgar. Una taza para quien camina por el bosque con la vista en el suelo.</p>
+              <dl><dt>Forma</dt><dd>Taza recta con asa coronada por un hongo.</dd><dt>Superficie</dt><dd>Vetas y espirales grabadas, esmalte miel sobre arcilla moteada.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Duende I · Duende II · Duende III · Duende IV</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20Duende" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/seta.webp" alt="Taza de cerámica con asa en forma de hongo" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · asa escultórica</span>
+              <h4>Taza Seta</h4>
+              <p>El asa es el hongo entero: el pie se curva para la mano y el sombrero se apoya en el borde. El cuerpo, tallado como el corte de un tronco, guarda nudos y anillos de crecimiento.</p>
+              <dl><dt>Forma</dt><dd>Taza cilíndrica con asa-hongo de una sola pieza.</dd><dt>Superficie</dt><dd>Vetas de madera grabadas, en tono avena.</dd></dl>
+              
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20Seta" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/fosil.webp" alt="Tazas de cerámica con medallón fósil en relieve" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Taza · medallón en relieve</span>
+              <h4>Taza Fósil</h4>
+              <p>Un círculo de marcas que se abre desde el centro, como la huella que un ser marino deja en la piedra. El asa, facetada a mano, parece una rama traída por el mar.</p>
+              <dl><dt>Forma</dt><dd>Taza de base ancha con asa grande y facetada.</dd><dt>Superficie</dt><dd>Medallón en relieve; esmalte mate en arena, miel y gris.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Fósil I · Fósil II · Fósil III</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Taza%20F%C3%B3sil" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/selknam.webp" alt="Vasos de cerámica con figuras selk’nam pintadas en rojo y blanco" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Vaso · figuras pintadas</span>
+              <h4>Vaso Selk’nam</h4>
+              <p>Cuatro figuras inspiradas en las pinturas corporales del pueblo selk’nam, de Tierra del Fuego. Franjas, puntos y líneas en blanco y rojo: cada vaso guarda un personaje distinto.</p>
+              <dl><dt>Forma</dt><dd>Vaso recto, sin asa, para tomar con las dos manos.</dd><dt>Superficie</dt><dd>Figura en rojo y blanco sobre fondo oscuro; exterior café brillante, interior claro.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Ulen · Tanu · Ko’taix · Matan Hain</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Vaso%20Selk%E2%80%99nam" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/orbita.webp" alt="Ceniceros de cerámica en diez esmaltes de horno" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Cenicero · esmaltes de horno</span>
+              <h4>Cenicero Órbita</h4>
+              <p>Diez anillos de barro, cada uno con su centro elevado, sus muescas y un esmalte distinto: aurora, océano, salvia, caramelo. Elegir uno es elegir un paisaje.</p>
+              <dl><dt>Forma</dt><dd>Aro bajo con centro elevado y cuatro muescas.</dd><dt>Superficie</dt><dd>Esmaltes brillantes, varios con efecto de escurrido.</dd><dt>Para</dt><dd>Cenicero, portasahumerio o porta anillos.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Aurora · Arena · Lavanda · Frambuesa · Océano · Tabaco · Espuma · Trigo · Caramelo · Salvia</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Cenicero%20%C3%93rbita" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/caliz.webp" alt="Copas altas de cerámica blanca con textura tallada" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Copa alta · textura tallada</span>
+              <h4>Cáliz Corteza</h4>
+              <p>Tres copas altas, blancas como hongos de sombra, con la superficie golpeada y surcada a mano. La luz rasante descubre cada marca: martillado, surcos y una lluvia vertical.</p>
+              <dl><dt>Forma</dt><dd>Copa sobre pie cónico.</dd><dt>Superficie</dt><dd>Esmalte blanco sobre texturas talladas que dejan ver la arcilla.</dd><dt>Para</dt><dd>Una vela, un sahumerio o una sola flor.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Martillado · Surcos · Lluvia</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20C%C3%A1liz%20Corteza" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/jaboneras.webp" alt="Jaboneras de cerámica con drenaje, hojas, soles y rieles grabados" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Jabonera · con drenaje</span>
+              <h4>Jaboneras del Río</h4>
+              <p>Piedras planas que el río dejó en la orilla: algunas con rieles, otras con forma de hoja o con un sol grabado. Todas tienen agujeros para que el agua se vaya y el jabón dure más.</p>
+              <dl><dt>Forma</dt><dd>Plato bajo con patitas o rieles.</dd><dt>Superficie</dt><dd>Hojas, soles y rieles grabados; miel, salvia, gris y rosa.</dd><dt>Para</dt><dd>Baño, cocina, jabones artesanales.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Rieles miel · Rieles agua · Hoja tostada · Hoja gris · Nube rosada · Rieles arena · Rieles salvia · Sol I · Sol II · Sol III</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Jaboneras%20del%20R%C3%ADo" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+          <article class="col-card">
+            <div class="col-img"><img src="img/col/piedras.webp" alt="Cuencos de cerámica inclinados con esmaltes en vetas" loading="lazy" width="1600" height="837"></div>
+            <div class="col-body">
+              <span class="col-kind">Cuenco inclinado</span>
+              <h4>Piedras de Río</h4>
+              <p>Cuencos que se ladean como si el agua los hubiera gastado. Por fuera la arcilla queda en vetas de arena, niebla y azul profundo; por dentro, una boca abierta lista para lo que quieras guardar.</p>
+              <dl><dt>Forma</dt><dd>Cuenco de boca inclinada.</dd><dt>Superficie</dt><dd>Esmaltes en vetas, de arena a azul intenso.</dd><dt>Para</dt><dd>Maceta pequeña, lápices, pinceles, hilos.</dd></dl>
+              <p class="col-var"><b>Variantes:</b> Arena de río · Musgo y niebla · Azul profundo · Piedra blanca</p>
+              <a class="col-cta" href="https://wa.me/56971048932?text=Hola%20Soul%20Cer%C3%A1micas%2C%20me%20interesa%20Piedras%20de%20R%C3%ADo" target="_blank" rel="noopener">Consultar</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="col-sub">Más piezas únicas</h3>
       </div>
 
       <div class="gallery">
@@ -1564,7 +1760,7 @@
 
 <script>
 (function(){
-  var groups=[['.gam-poster, .gam-grid img'],['#productos .gal-img img']];
+  var groups=[['.gam-poster, .gam-grid img'],['#productos .gal-img img, #productos .col-img img']];
   var dlg=document.createElement('dialog'); dlg.className='lb'; dlg.setAttribute('aria-label','Foto ampliada');
   dlg.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button class="lb-close" type="button" aria-label="Cerrar">×</button><button class="lb-prev" type="button" aria-label="Foto anterior">‹</button><button class="lb-next" type="button" aria-label="Foto siguiente">›</button>';
   document.body.appendChild(dlg);
